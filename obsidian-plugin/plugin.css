@@ -1,0 +1,23 @@
+/* Obsidian-specific chrome: make the embedded app fill the leaf cleanly. */
+.workspace-leaf-content[data-type='nasab-view'] .view-content,
+.nasab-view-content {
+  padding: 0 !important;
+  overflow: hidden !important;
+  position: relative;
+}
+
+.nasab-view-content .nasab-embed {
+  border-radius: 0;
+}
+
+/* Obsidian's theme variables can leak into inputs; keep Nasab's own palette. */
+.nasab-embed input,
+.nasab-embed select,
+.nasab-embed textarea,
+.nasab-embed button {
+  font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+}
+
+.nasab-embed .modal-backdrop {
+  position: absolute;
+}

@@ -1,0 +1,27 @@
+# کانکتور Cloudflare Tunnel در کنار اپلیکیشن (روش توکنی — ساده‌ترین راه)
+#
+# پیش‌نیاز:
+#   1) در داشبورد Cloudflare → Zero Trust → Networks → Tunnels → Create a tunnel (Cloudflared)
+#      توکن تونل را کپی کنید و در فایل .env قرار دهید:  CLOUDFLARE_TUNNEL_TOKEN=...
+#   2) در همان تونل، یک Public Hostname بسازید:
+#        Subdomain: nasab        Domain: AminJabbary.ir
+#        Service:  HTTP  →  app:8787
+#   3) از ریشه‌ی مخزن اجرا کنید:
+#        docker compose -f docker-compose.yml -f deploy/cloudflare/docker-compose.cloudflare.yml up -d --build
+#
+# نکته: سرویس cloudflared به همان شبکه‌ی docker compose وصل می‌شود و اپلیکیشن را با نام سرویس `app` روی پورت 8787 می‌بیند.
+
+services:
+  app:
+    environment:
+      # پشت تونل HTTPS، کوکی‌های نشست باید Secure باشند
+      NASAB_SECURE_COOKIES: "1"
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: nasab-cloudflared
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN:?CLOUDFLARE_TUNNEL_TOKEN را در فایل .env قرار دهید}
+    depends_on:
+      app:
+        condition: service_healthy

@@ -1,0 +1,25 @@
+{
+  // نَسَب بندپی (مخزن my-site) — استقرار کامل روی Cloudflare Workers (فرانت‌اند ایستا + API + پایگاه‌داده)
+  //   npm run build && npx wrangler deploy
+  // پایگاه‌داده: Durable Object با SQLite داخلی (کلاس NasabDO) — بدون سرور و تونل جداگانه.
+  "name": "my-site",
+  "main": "platform/worker/worker.mjs",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "NASAB", "class_name": "NasabDO" }]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["NasabDO"] }
+  ],
+  "vars": {
+    "NASAB_SECURE_COOKIES": "1"
+  },
+  "observability": { "enabled": true }
+}

@@ -1,0 +1,23 @@
+# نمونه‌ی پیکربندی Cloudflare Tunnel «مدیریت‌شده به‌صورت محلی» (روش جایگزین، بدون توکن داشبورد)
+#
+# مراحل:
+#   1) cloudflared tunnel login
+#   2) cloudflared tunnel create nasab-bandpey          ← شناسه‌ی تونل و فایل <TUNNEL_ID>.json ساخته می‌شود
+#   3) cloudflared tunnel route dns nasab-bandpey nasab.AminJabbary.ir
+#   4) این فایل را به config.yml کپی کنید و TUNNEL_ID و hostname را جایگزین کنید.
+#   5) اجرا:
+#        الف) روی میزبان (اپ با docker compose یا node روی 8787 بالا باشد):
+#             cloudflared tunnel --config ./config.yml run nasab-bandpey
+#        ب) یا داخل کانتینر cloudflared در همان شبکه‌ی compose (سرویس app:8787).
+#
+# اگر فایل credentials را در مسیر دیگری نگه می‌دارید، مقدار credentials-file را اصلاح کنید
+# (در ویندوز: C:\Users\<user>\.cloudflared\<TUNNEL_ID>.json).
+
+tunnel: nasab-bandpey
+credentials-file: /etc/cloudflared/TUNNEL_ID.json
+
+ingress:
+  - hostname: nasab.AminJabbary.ir
+    service: http://app:8787        # وقتی cloudflared داخل docker compose کنار سرویس app اجرا می‌شود
+    # service: http://localhost:8787   # وقتی cloudflared مستقیماً روی میزبان اجرا می‌شود
+  - service: http_status:404

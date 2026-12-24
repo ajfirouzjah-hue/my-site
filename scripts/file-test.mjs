@@ -1,0 +1,10 @@
+import { chromium } from 'playwright-core';
+import path from 'node:path';
+const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--disable-gpu-sandbox'] });
+const page = await (await browser.newContext({ viewport: { width: 1280, height: 800 } })).newPage();
+const errs = []; page.on('pageerror', e => errs.push(e.message));
+await page.goto('file:///' + path.resolve('dist/index.html').replace(/\\/g, '/') + '#/explorer', { waitUntil: 'load' });
+await page.waitForSelector('.card-slot', { timeout: 20000 });
+await page.waitForTimeout(3000);
+console.log('file:// explorer labels=', await page.locator('.card-slot').count(), '| title=', await page.title(), '| errors=', errs.length ? errs.join(' | ') : 'none');
+await browser.close();

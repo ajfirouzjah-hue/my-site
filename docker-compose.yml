@@ -1,0 +1,35 @@
+# نَسَب بندپی — اجرای محلی/سروری با Docker
+#   cp .env.example .env        (و مقادیر را ویرایش کنید)
+#   docker compose up -d --build
+#   http://127.0.0.1:8787
+#
+# برای انتشار روی کلادفلیر (تونل) فایل deploy/cloudflare/docker-compose.cloudflare.yml را هم اضافه کنید:
+#   docker compose -f docker-compose.yml -f deploy/cloudflare/docker-compose.cloudflare.yml up -d --build
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: nasab-bandpey:latest
+    container_name: nasab-bandpey
+    restart: unless-stopped
+    environment:
+      PORT: 8787
+      HOST: 0.0.0.0
+      NODE_ENV: production
+      NASAB_DATA_DIR: /app/platform/data
+      # خالی بگذارید تا کلید تصادفی در فایل محلی platform/data/local-secrets.json ساخته شود
+      NASAB_JWT_SECRET: ${NASAB_JWT_SECRET:-}
+      NASAB_MASTER_KEY: ${NASAB_MASTER_KEY:-}
+      NASAB_SECURE_COOKIES: ${NASAB_SECURE_COOKIES:-0}
+      NASAB_ALLOWED_ORIGINS: ${NASAB_ALLOWED_ORIGINS:-}
+    ports:
+      # فقط روی loopback میزبان باز می‌شود؛ دسترسی عمومی از طریق تونل کلادفلیر انجام می‌شود.
+      - "127.0.0.1:${APP_PORT:-8787}:8787"
+    volumes:
+      # پایگاه‌داده SQLite، کلید master.key، پشتیبان‌ها و تصاویر بارگذاری‌شده
+      - nasab-data:/app/platform/data
+
+volumes:
+  nasab-data:

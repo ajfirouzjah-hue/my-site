@@ -1,0 +1,10 @@
+{
+  "id": "nasab-3d-family-tree",
+  "name": "Nasab — 3D Family Tree",
+  "version": "1.24.0",
+  "minAppVersion": "1.5.0",
+  "description": "نَسَب: شجره‌نامه‌ی سه‌بعدی تعاملی با هشت نمای نمایشی، کارت‌های افراد، جستجو، فیلتر نسل، خروجی GEDCOM و همگام‌سازی با یادداشت‌های Vault.",
+  "author": "Amin",
+  "authorUrl": "https://github.com/",
+  "isDesktopOnly": false
+}

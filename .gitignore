@@ -1,0 +1,34 @@
+# dependencies
+node_modules/
+
+# build output (rebuilt by `npm run build` / Docker / CI)
+dist/
+obsidian-plugin/dist/
+platform/data-test/
+scripts/embed-harness/out/
+.wrangler/
+scripts/embed-harness/embed-bundle.js
+
+# runtime data & secrets — NEVER commit
+platform/data/*
+!platform/data/.gitkeep
+*.db
+*.db-shm
+*.db-wal
+master.key
+.env
+.env.*
+!.env.example
+
+# archives & test / QA output
+*.zip
+qa/
+coverage/
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
